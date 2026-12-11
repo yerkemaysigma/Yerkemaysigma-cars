@@ -1,9 +1,32 @@
 # Case 09 — Car Rental Management System
 
-PostgreSQL / pgAdmin 4.
+**Технология:** PostgreSQL, pgAdmin 4  
+**Жоба тілі:** SQL; түсіндірме құжаттар қазақ тілінде.
 
-## Файлдар (осы ретпен орындау керек)
-1. `01_schema.sql` — 14 кесте (customers, car_brands, car_models, cars, car_categories, rentals, rental_details, payments, insurance, maintenance, repairs, fines, branches, employees)
-2. `02_data.sql` — тест деректері
-3. `03_functions.sql` — бизнес функциялар (брондау + сақтандыру тексеру, қайтару кезінде айыппұл тексеру, ТҚ есепке алу)
-4. `04_reports.sql` — аналитикалық есептер (бос тұру уақыты, ең табысты модельдер, жөндеу мен ТҚ шығындары)
+## Жобаны іске қосу
+
+1. PostgreSQL серверіне қосылып, жаңа бос дерекқор жасаңыз (мысалы, `car_rental_db`).
+2. pgAdmin 4 → Query Tool ашыңыз.
+3. Файлдарды мына ретпен орындаңыз:
+   - `database/01_create_tables.sql`
+   - `database/03_constraints.sql`
+   - `database/02_insert_data.sql`
+   - `database/04_functions.sql`
+   - `queries/01_basic_queries.sql` … `queries/06_business_analysis.sql`
+4. `04_reports.sql` аналитикалық есептерін бөлек орындаңыз. Бұл файл `queries/06_business_analysis.sql` ішіндегі есептермен бірдей бағыттағы кеңейтілген есептерді қамтиды.
+
+> Ескерту: `01_create_tables.sql` кестелерді қайта құру үшін бұрынғы кестелерді `CASCADE` арқылы жояды. Оны тек бос/сынақ дерекқорында іске қосыңыз. `04_functions.sql` функцияларды жасайды; тексеру мысалдары файл ішінде комментарийде қалдырылған.
+
+## Қапшықтар
+
+- `database/` — кестелер, шектеулер және тест деректері.
+- `queries/` — 110 SELECT тапсырмасы және бизнес-талдау сұраулары.
+- `docs/` — жоба сипаттамасы, дерекқор құжаттамасы, ERD және қорытынды есеп.
+- `results/query_results/` — pgAdmin нәтижелерін сақтауға арналған орын.
+- `presentation/` — қорытынды презентация PDF.
+
+## Маңызды ескертулер
+
+- Негізгі жүйе — автокөлік жалдау жүйесі. Бастапқы берілген қалта атауы `techmarket-ecommerce-analytics` құрылымын сақтау үшін пайдаланылды.
+- `03_constraints.sql` бөлек файл ретінде берілді, бірақ негізгі PK/FK/CHECK/UNIQUE шектеулері кестелерді құру скриптінде inline анықталған.
+- Автоматты резервтеу үшін `book_car` функциясы сақтандыруды, жөндеу статусын және күндердің қабаттасуын тексереді.

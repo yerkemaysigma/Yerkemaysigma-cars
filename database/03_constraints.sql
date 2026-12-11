@@ -1,0 +1,3 @@
+-- Constraints are declared inline in 01_create_tables.sql.
+-- This file is retained to match the requested project structure.
+-- It can be run after 01_create_tables.sql and before 02_insert_data.sql.
